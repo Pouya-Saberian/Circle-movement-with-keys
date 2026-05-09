@@ -1,0 +1,43 @@
+# Circle-movement-with-keys
+import pygame
+pygame.init()
+# screen:
+width , hidtgh = 500,400
+white = (255,255,255)
+
+# circul:
+r = 30
+speed = 5
+fps = 80
+blue = (0,0,255)
+x , y = width//2 , hidtgh//2
+# location circul:
+max_x = r
+min_x = width-r
+max_y = r
+min_y = hidtgh-r
+
+screen =pygame.display.set_mode((width,hidtgh))
+pygame.display.set_caption('حرکت دایره باکلید ها')
+time =pygame.time.Clock()
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running=False
+    screen.fill(white)
+    pygame.draw.circle(screen,blue,(x,y),r)
+    pygame.display.update()
+#   move circul:
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and x > max_x:
+        x -= speed
+    if keys[pygame.K_RIGHT] and x < min_x:
+        x += speed
+    if keys[pygame.K_UP] and y > max_y:
+        y -= speed
+    if keys[pygame.K_DOWN] and y < min_y:
+        y += speed
+    time.tick(fps)
+    
+pygame.quit()
